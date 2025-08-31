@@ -1,15 +1,24 @@
 import React from 'react';
-import { Card, CardHeader, CardBody } from './Card';
+import { Card, CardHeader, CardBody } from '../components/Card';
 import { FormSection } from './FormSection';
-import { FormField } from '../formElements/types';
+import { SubmitButton } from '../components/SubmitButton';
+import { FormField } from './types';
 
 interface FormContentProps {
     data: any[];
+    formData: Record<string, string>;
     getFieldValue: (field: FormField) => string;
     handleInputChange: (fieldName: string, value: string) => void;
+    onSubmit: () => void;
 }
 
-export const FormContent: React.FC<FormContentProps> = ({ data, getFieldValue, handleInputChange }) => {
+export const FormContent: React.FC<FormContentProps> = ({
+    data,
+    formData,
+    getFieldValue,
+    handleInputChange,
+    onSubmit
+}) => {
     return (
         <Card>
             <CardHeader>
@@ -24,6 +33,12 @@ export const FormContent: React.FC<FormContentProps> = ({ data, getFieldValue, h
                         handleInputChange={handleInputChange}
                     />
                 ))}
+
+                <SubmitButton
+                    formData={formData}
+                    formFields={data}
+                    onSubmit={onSubmit}
+                />
             </CardBody>
         </Card>
     );

@@ -1,6 +1,6 @@
 import React from 'react';
-import { FormInput, FormSelect, FormNumber, FormTextarea } from '../formElements';
-import { FormField } from '../formElements/types';
+import { FormInput, FormSelect, FormNumber, FormTextarea } from '.';
+import { FormField } from './types';
 
 interface FormFieldRendererProps {
     field: FormField;

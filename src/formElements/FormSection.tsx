@@ -1,5 +1,5 @@
 import React from 'react';
-import { FormField } from '../formElements/types';
+import { FormField } from './types';
 import { FormFieldRenderer } from './FormFieldRenderer';
 
 interface FormSectionProps {
@@ -17,7 +17,7 @@ export const FormSection: React.FC<FormSectionProps> = ({ section, getFieldValue
                     key={field.label.toLowerCase().replace(/\s+/g, '_')}
                     field={field}
                     value={getFieldValue(field)}
-                    onChange={(value) => handleInputChange(field.label.toLowerCase().replace(/\s+/g, '_'), value)}
+                    onChange={(value: string) => handleInputChange(field.label.toLowerCase().replace(/\s+/g, '_'), value)}
                 />
             ))}
         </div>

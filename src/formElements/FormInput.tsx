@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormField } from './types';
-import ValidateArgument from '../components/ValidateArgument';
+import ValidateArgument from './ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface FormInputProps extends FormField {
