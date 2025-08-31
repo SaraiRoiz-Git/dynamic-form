@@ -13,8 +13,6 @@ const FormPage: React.FC = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleSubmit = () => {
-        console.log('Form submitted successfully!');
-        console.log('Form data:', formData);
         setIsModalOpen(true);
     };
 

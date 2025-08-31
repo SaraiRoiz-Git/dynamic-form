@@ -19,11 +19,6 @@ const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, 
         setIsFocused(true);
     };
 
-    const handleBlur = () => {
-        // Keep focus state true once it's been focused
-        // This ensures validation stays visible after 2 seconds
-    };
-
     return (
         <div className="mb-3">
             <label htmlFor={label.toLowerCase().replace(/\s+/g, '-')} className="form-label">
@@ -36,7 +31,6 @@ const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, 
                 value={value}
                 onChange={handleChange}
                 onFocus={handleFocus}
-                onBlur={handleBlur}
             >
                 <option value="">Select {label.toLowerCase()}</option>
                 {options && options.map((option: FormFieldOption, index: number) => (

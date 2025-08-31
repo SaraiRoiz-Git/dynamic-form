@@ -34,7 +34,6 @@ const ValidateArgument: React.FC<ValidateArgumentProps> = ({ value, rules, field
     };
 
     const errorMessage = FormValidator.getFieldError(mockField, value);
-
     if (!errorMessage) {
         return null;
     }

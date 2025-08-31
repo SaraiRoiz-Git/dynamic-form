@@ -19,11 +19,6 @@ const FormNumber: React.FC<FormNumberProps> = ({ label, rules, value, onChange }
         setIsFocused(true);
     };
 
-    const handleBlur = () => {
-        // Keep focus state true once it's been focused
-        // This ensures validation stays visible after 2 seconds
-    };
-
     return (
         <div className="mb-3">
             <label htmlFor={label.toLowerCase().replace(/\s+/g, '-')} className="form-label">
@@ -37,7 +32,6 @@ const FormNumber: React.FC<FormNumberProps> = ({ label, rules, value, onChange }
                 value={value}
                 onChange={handleChange}
                 onFocus={handleFocus}
-                onBlur={handleBlur}
                 placeholder={`Enter ${label.toLowerCase()}`}
                 min="0"
                 step="1"

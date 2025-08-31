@@ -19,11 +19,6 @@ const FormTextarea: React.FC<FormTextareaProps> = ({ label, rules, value, onChan
         setIsFocused(true);
     };
 
-    const handleBlur = () => {
-        // Keep focus state true once it's been focused
-        // This ensures validation stays visible after 2 seconds
-    };
-
     return (
         <div className="mb-3">
             <label htmlFor={label.toLowerCase().replace(/\s+/g, '-')} className="form-label">
@@ -36,10 +31,9 @@ const FormTextarea: React.FC<FormTextareaProps> = ({ label, rules, value, onChan
                 value={value}
                 onChange={handleChange}
                 onFocus={handleFocus}
-                onBlur={handleBlur}
                 placeholder={`Enter ${label.toLowerCase()}`}
                 rows={4}
-                style={{ resize: 'vertical' }}
+               
             />
 
             <ValidateArgument value={value} rules={rules} isFocused={isFocused} />
