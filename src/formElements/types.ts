@@ -21,3 +21,10 @@ export interface FormField {
   rules: FormFieldRules;
   options?: FormFieldOption[];
 }
+
+export interface FormSection {
+  title: string;
+  fields: FormField[];
+}
+
+export type FormFieldsResponse = FormSection[];

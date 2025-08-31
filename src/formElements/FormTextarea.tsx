@@ -1,6 +1,6 @@
 import React from 'react';
-import { debounce } from 'lodash';
 import { FormField } from './types';
+import ValidateArgument from '../components/ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface FormTextareaProps extends FormField {
@@ -9,10 +9,8 @@ interface FormTextareaProps extends FormField {
 }
 
 const FormTextarea: React.FC<FormTextareaProps> = ({ label, rules, value, onChange }) => {
-    const debouncedOnChange = debounce(onChange, 1500);
-
     const handleChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-        debouncedOnChange(e.target.value);
+        onChange(e.target.value);
     };
 
     return (
@@ -30,6 +28,8 @@ const FormTextarea: React.FC<FormTextareaProps> = ({ label, rules, value, onChan
                 rows={4}
                 style={{ resize: 'vertical' }}
             />
+
+            <ValidateArgument value={value} rules={rules} />
         </div>
     );
 };

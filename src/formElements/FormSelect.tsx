@@ -1,6 +1,6 @@
 import React from 'react';
-import { debounce } from 'lodash';
 import { FormField, FormFieldOption } from './types';
+import ValidateArgument from '../components/ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface FormSelectProps extends FormField {
@@ -9,10 +9,8 @@ interface FormSelectProps extends FormField {
 }
 
 const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, options }) => {
-    const debouncedOnChange = debounce(onChange, 1500);
-
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-        debouncedOnChange(e.target.value);
+        onChange(e.target.value);
     };
 
     return (
@@ -34,6 +32,8 @@ const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, 
                     </option>
                 ))}
             </select>
+
+            <ValidateArgument value={value} rules={rules} />
         </div>
     );
 };

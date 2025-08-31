@@ -1,6 +1,6 @@
 import React from 'react';
-import { debounce } from 'lodash';
 import { FormField } from './types';
+import ValidateArgument from '../components/ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 interface FormInputProps extends FormField {
@@ -9,10 +9,8 @@ interface FormInputProps extends FormField {
 }
 
 const FormInput: React.FC<FormInputProps> = ({ label, rules, value, onChange }) => {
-    const debouncedOnChange = debounce(onChange, 1500);
-
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        debouncedOnChange(e.target.value);
+        onChange(e.target.value);
     };
 
     return (
@@ -29,6 +27,8 @@ const FormInput: React.FC<FormInputProps> = ({ label, rules, value, onChange }) 
                 onChange={handleChange}
                 placeholder={`Enter ${label.toLowerCase()}`}
             />
+
+            <ValidateArgument value={value} rules={rules} />
         </div>
     );
 };
