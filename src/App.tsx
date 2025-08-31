@@ -1,11 +1,12 @@
 import React from 'react';
 import './App.css';
+import FormPage from './pages/FormPage';
 
 
 function App() {
   return (
     <div className="App">
-      <div>Hello World</div>
+      <FormPage />
     </div>
   );
 }
