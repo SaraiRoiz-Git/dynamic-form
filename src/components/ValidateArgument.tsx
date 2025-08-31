@@ -1,13 +1,27 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FormFieldRules } from '../formElements/types';
 
 interface ValidateArgumentProps {
     value: string;
     rules: FormFieldRules;
     fieldType?: string;
+    isFocused: boolean;
 }
 
-const ValidateArgument: React.FC<ValidateArgumentProps> = ({ value, rules, fieldType }) => {
+const ValidateArgument: React.FC<ValidateArgumentProps> = ({ value, rules, fieldType, isFocused }) => {
+    const [shouldShow, setShouldShow] = useState(false);
+
+    // Show validation 2 seconds after focus
+    React.useEffect(() => {
+        if (isFocused && !shouldShow) {
+            const timer = setTimeout(() => {
+                setShouldShow(true);
+            }, 2000);
+
+            return () => clearTimeout(timer);
+        }
+    }, [isFocused, shouldShow]);
+
     const validationChecks = [
         {
             condition: rules.required?.value && !value.trim(),
@@ -40,12 +54,17 @@ const ValidateArgument: React.FC<ValidateArgumentProps> = ({ value, rules, field
         .map(check => check.message)
         .filter(Boolean) as string[];
 
+    // Only show validation if 2 seconds have passed since focus
+    if (!shouldShow) {
+        return null;
+    }
+
     return (
-        <div className="mt-2">
+        <div >
             {errors.length > 0 && (
                 <div className="mt-1">
                     {errors.map((error, index) => (
-                        <div key={index} className="text-danger py-2 px-3 mb-1">
+                        <div key={index} className="text-danger">
                             *{error}
                         </div>
                     ))}

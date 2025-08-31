@@ -1,65 +1,30 @@
-import React, { useState } from 'react';
-import { FormInput, FormSelect, FormNumber, FormTextarea } from '../formElements';
+import React from 'react';
+import { useFormFields } from '../api/useFormFields';
+import { useFormLogic } from '../hooks/useFormLogic';
+import { LoadingState } from '../components/LoadingState';
+import { ErrorState } from '../components/ErrorState';
+import { FormContent } from '../components/FormContent';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const FormPage: React.FC = () => {
-    const [formData, setFormData] = useState({
-        firstName: '',
-        age: '',
-        gender: '',
-        message: ''
-    });
+    const { data, loading, error, refetch } = useFormFields();
+    const { getFieldValue, handleInputChange } = useFormLogic(data || []);
 
-    const handleInputChange = (fieldName: string, value: string) => {
-        setFormData(prev => ({
-            ...prev,
-            [fieldName]: value
-        }));
-    };
+    if (loading) {
+        return <LoadingState />;
+    }
+
+    if (error) {
+        return <ErrorState error={error} onRetry={refetch} />;
+    }
 
     return (
-        <div className="container mt-5">
-
-
-            <FormInput
-                type="input"
-                label="First Name"
-                rules={{}}
-                value={formData.firstName}
-                onChange={(value) => handleInputChange('firstName', value)}
-            />
-
-            <FormNumber
-                type="input_number"
-                label="Age"
-                rules={{}}
-                value={formData.age}
-                onChange={(value) => handleInputChange('age', value)}
-            />
-
-            <FormSelect
-                type="select"
-                label="Gender"
-                rules={{}}
-                value={formData.gender}
-                onChange={(value) => handleInputChange('gender', value)}
-                options={[
-                    { key: "Male", value: "M" },
-                    { key: "Female", value: "F" }
-                ]}
-            />
-
-            <FormTextarea
-                type="textarea"
-                label="Message"
-                rules={{}}
-                value={formData.message}
-                onChange={(value) => handleInputChange('message', value)}
-            />
-
-          
-            </div>
-            );
+        <FormContent
+            data={data || []}
+            getFieldValue={getFieldValue}
+            handleInputChange={handleInputChange}
+        />
+    );
 };
 
-            export default FormPage;
+export default FormPage;

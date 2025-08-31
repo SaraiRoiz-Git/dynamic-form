@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FormField, FormFieldOption } from './types';
 import ValidateArgument from '../components/ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -8,9 +8,20 @@ interface FormSelectProps extends FormField {
     onChange: (value: string) => void;
 }
 
-const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, options }) => {
+const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, options = [] }) => {
+    const [isFocused, setIsFocused] = useState(false);
+
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
         onChange(e.target.value);
+    };
+
+    const handleFocus = () => {
+        setIsFocused(true);
+    };
+
+    const handleBlur = () => {
+        // Keep focus state true once it's been focused
+        // This ensures validation stays visible after 2 seconds
     };
 
     return (
@@ -24,6 +35,8 @@ const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, 
                 id={label.toLowerCase().replace(/\s+/g, '-')}
                 value={value}
                 onChange={handleChange}
+                onFocus={handleFocus}
+                onBlur={handleBlur}
             >
                 <option value="">Select {label.toLowerCase()}</option>
                 {options && options.map((option: FormFieldOption, index: number) => (
@@ -33,7 +46,7 @@ const FormSelect: React.FC<FormSelectProps> = ({ label, rules, value, onChange, 
                 ))}
             </select>
 
-            <ValidateArgument value={value} rules={rules} />
+            <ValidateArgument value={value} rules={rules} isFocused={isFocused} />
         </div>
     );
 };

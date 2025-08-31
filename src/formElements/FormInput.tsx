@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FormField } from './types';
 import ValidateArgument from '../components/ValidateArgument';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -9,8 +9,14 @@ interface FormInputProps extends FormField {
 }
 
 const FormInput: React.FC<FormInputProps> = ({ label, rules, value, onChange }) => {
+    const [isFocused, setIsFocused] = useState(false);
+
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         onChange(e.target.value);
+    };
+
+    const handleFocus = () => {
+        setIsFocused(true);
     };
 
     return (
@@ -25,10 +31,10 @@ const FormInput: React.FC<FormInputProps> = ({ label, rules, value, onChange }) 
                 id={label.toLowerCase().replace(/\s+/g, '-')}
                 value={value}
                 onChange={handleChange}
+                onFocus={handleFocus}
                 placeholder={`Enter ${label.toLowerCase()}`}
             />
-
-            <ValidateArgument value={value} rules={rules} />
+            <ValidateArgument value={value} rules={rules} isFocused={isFocused} />
         </div>
     );
 };
